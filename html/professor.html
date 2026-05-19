@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel do Professor — Sociologia</title>
+  <link rel="shortcut icon" href="https://icons.iconarchive.com/icons/icons-land/vista-people/256/Groups-Meeting-Light-icon.png" type="image/x-icon">
+  <link rel="stylesheet" href="../style/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+
+  <!-- LOGIN DO PROFESSOR -->
+  <div id="screen-teacher-login" class="screen active">
+    <div class="form-shell">
+      <div class="form-header">
+        <div class="form-icon">🔐</div>
+        <h2>Acesso Restrito</h2>
+        <p>Área exclusiva para professores.</p>
+      </div>
+      <div class="form-body">
+        <div class="field-group">
+          <label for="t-pass">Senha</label>
+          <input type="password" id="t-pass" placeholder="••••••••••" autocomplete="off"
+            onkeydown="if(event.key==='Enter') Prof.login()" />
+        </div>
+        <div id="login-error" class="form-error hidden"></div>
+        <button class="btn-primary" onclick="Prof.login()">Entrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="screen-dashboard" class="screen">
+    <div class="dash-header">
+      <div>
+        <h2 class="dash-title">Dashboard do Professor</h2>
+        <p class="dash-sub" id="dash-sub">Carregando resultados…</p>
+      </div>
+      <div class="dash-actions">
+        <button class="btn-pdf" onclick="Prof.downloadPDF()">⬇ Baixar PDF</button>
+        <button class="btn-logout" onclick="Prof.logout()">Sair</button>
+      </div>
+    </div>
+    <div class="dash-body">
+      <div class="table-wrap">
+        <table id="results-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Nome</th>
+              <th>Curso</th>
+              <th>Matrícula</th>
+              <th>Nota</th>
+              <th>Alertas</th>
+              <th>Data/Hora</th>
+            </tr>
+          </thead>
+          <tbody id="results-body">
+            <tr><td colspan="7" class="loading-cell">Carregando…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/professor.js"></script>
+</body>
+</html>
